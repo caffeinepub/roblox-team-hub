@@ -1,0 +1,245 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Outfit";
+  src: url("/assets/fonts/Outfit-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/assets/fonts/JetBrainsMono-Variable.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+
+    /* Discord-inspired dark palette — Roblox red accent */
+    /* Main background: deep dark indigo-black */
+    --background: 0.16 0.012 265;
+    --foreground: 0.92 0.008 250;
+
+    /* Card/elevated surface */
+    --card: 0.19 0.014 265;
+    --card-foreground: 0.92 0.008 250;
+
+    /* Popover */
+    --popover: 0.21 0.016 265;
+    --popover-foreground: 0.92 0.008 250;
+
+    /* Primary = Roblox red */
+    --primary: 0.58 0.21 25;
+    --primary-foreground: 0.98 0.005 0;
+
+    /* Secondary = muted slate */
+    --secondary: 0.25 0.018 265;
+    --secondary-foreground: 0.85 0.01 250;
+
+    /* Muted */
+    --muted: 0.22 0.014 265;
+    --muted-foreground: 0.58 0.012 250;
+
+    /* Accent = electric blue */
+    --accent: 0.56 0.18 248;
+    --accent-foreground: 0.98 0.005 250;
+
+    /* Destructive */
+    --destructive: 0.58 0.21 25;
+    --destructive-foreground: 0.98 0.005 0;
+
+    /* Border */
+    --border: 0.28 0.016 265;
+    --input: 0.24 0.016 265;
+    --ring: 0.58 0.21 25;
+
+    /* Charts */
+    --chart-1: 0.58 0.21 25;
+    --chart-2: 0.56 0.18 248;
+    --chart-3: 0.65 0.16 145;
+    --chart-4: 0.72 0.19 60;
+    --chart-5: 0.62 0.18 295;
+
+    /* Sidebar — slightly lighter than background */
+    --sidebar: 0.19 0.016 265;
+    --sidebar-foreground: 0.82 0.01 250;
+    --sidebar-primary: 0.58 0.21 25;
+    --sidebar-primary-foreground: 0.98 0.005 0;
+    --sidebar-accent: 0.25 0.018 265;
+    --sidebar-accent-foreground: 0.92 0.008 250;
+    --sidebar-border: 0.26 0.016 265;
+    --sidebar-ring: 0.58 0.21 25;
+
+    /* Custom tokens */
+    --discord-bg: 0.155 0.012 265;
+    --discord-sidebar: 0.18 0.014 265;
+    --discord-channel-bg: 0.165 0.012 265;
+    --discord-msg-hover: 0.21 0.014 265;
+    --roblox-red: 0.58 0.21 25;
+    --mention-blue: 0.56 0.18 248;
+    --role-admin: 0.6 0.18 25;
+    --role-member: 0.55 0.16 248;
+    --role-player: 0.5 0.008 250;
+    --role-owner: 0.72 0.17 75;
+    --role-builder: 0.65 0.18 145;
+    --role-ui-designer: 0.65 0.2 320;
+    --role-scripter: 0.62 0.18 295;
+    --role-tester: 0.68 0.17 60;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Outfit", sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    overflow: hidden;
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: oklch(0.3 0.016 265);
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: oklch(0.38 0.016 265);
+  }
+}
+
+@layer utilities {
+  .discord-bg {
+    background-color: oklch(var(--discord-bg));
+  }
+
+  .discord-sidebar {
+    background-color: oklch(var(--discord-sidebar));
+  }
+
+  .discord-channel-bg {
+    background-color: oklch(var(--discord-channel-bg));
+  }
+
+  .msg-hover:hover {
+    background-color: oklch(var(--discord-msg-hover));
+  }
+
+  .mention {
+    background-color: oklch(var(--mention-blue) / 0.2);
+    color: oklch(var(--mention-blue));
+    border-radius: 3px;
+    padding: 0 2px;
+    cursor: pointer;
+  }
+
+  .mention:hover {
+    background-color: oklch(var(--mention-blue) / 0.4);
+  }
+
+  .channel-item {
+    @apply flex items-center gap-2 px-2 py-1.5 rounded-md text-muted-foreground text-sm cursor-pointer transition-colors;
+  }
+
+  .channel-item:hover {
+    @apply text-foreground;
+    background-color: oklch(var(--discord-msg-hover));
+  }
+
+  .channel-item.active {
+    @apply text-foreground;
+    background-color: oklch(0.27 0.018 265);
+  }
+
+  .role-badge-owner {
+    background-color: oklch(var(--role-owner) / 0.2);
+    color: oklch(var(--role-owner));
+    border: 1px solid oklch(var(--role-owner) / 0.3);
+  }
+
+  .role-badge-admin {
+    background-color: oklch(var(--role-admin) / 0.2);
+    color: oklch(var(--role-admin));
+    border: 1px solid oklch(var(--role-admin) / 0.3);
+  }
+
+  .role-badge-member {
+    background-color: oklch(var(--role-member) / 0.2);
+    color: oklch(var(--role-member));
+    border: 1px solid oklch(var(--role-member) / 0.3);
+  }
+
+  .role-badge-player {
+    background-color: oklch(var(--role-player) / 0.15);
+    color: oklch(var(--role-player));
+    border: 1px solid oklch(var(--role-player) / 0.25);
+  }
+
+  .role-badge-builder {
+    background-color: oklch(var(--role-builder) / 0.18);
+    color: oklch(var(--role-builder));
+    border: 1px solid oklch(var(--role-builder) / 0.3);
+  }
+
+  .role-badge-ui-designer {
+    background-color: oklch(var(--role-ui-designer) / 0.18);
+    color: oklch(var(--role-ui-designer));
+    border: 1px solid oklch(var(--role-ui-designer) / 0.3);
+  }
+
+  .role-badge-scripter {
+    background-color: oklch(var(--role-scripter) / 0.18);
+    color: oklch(var(--role-scripter));
+    border: 1px solid oklch(var(--role-scripter) / 0.3);
+  }
+
+  .role-badge-tester {
+    background-color: oklch(var(--role-tester) / 0.18);
+    color: oklch(var(--role-tester));
+    border: 1px solid oklch(var(--role-tester) / 0.3);
+  }
+
+  .code-block {
+    font-family: "JetBrains Mono", monospace;
+    background-color: oklch(0.13 0.012 265);
+    border: 1px solid oklch(0.28 0.016 265);
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 0.85em;
+    display: block;
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin: 4px 0;
+    line-height: 1.6;
+  }
+
+  .inline-code {
+    font-family: "JetBrains Mono", monospace;
+    background-color: oklch(0.13 0.012 265);
+    border-radius: 3px;
+    padding: 1px 4px;
+    font-size: 0.85em;
+  }
+}
